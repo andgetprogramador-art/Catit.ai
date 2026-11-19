@@ -3,3 +3,6 @@
 
 # No need to store the pnpm store twice.
 .local
+
+# Keep local environment variables out of deployment bundles.
+**/.env.local
