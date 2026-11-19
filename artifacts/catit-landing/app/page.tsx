@@ -2,10 +2,22 @@
 
 import { useEffect, useState } from "react";
 
+const FORMSPREE_ENDPOINT = "https://formspree.io/f/TU_ID";
+
 export default function Home() {
   const [isDark, setIsDark] = useState(true);
   const [formStep, setFormStep] = useState(1);
+  const [projectContact, setProjectContact] = useState("");
+  const [selectedPlatform, setSelectedPlatform] = useState("");
+  const [selectedGoal, setSelectedGoal] = useState("");
+  const [customGoal, setCustomGoal] = useState("");
   const [selectedInputs, setSelectedInputs] = useState<string[]>([]);
+  const [customInputs, setCustomInputs] = useState("");
+  const [selectedOutputs, setSelectedOutputs] = useState<string[]>([]);
+  const [customOutputs, setCustomOutputs] = useState("");
+  const [submissionStatus, setSubmissionStatus] = useState<
+    "idle" | "sending" | "success" | "error"
+  >("idle");
 
   useEffect(() => {
     const root = document.documentElement;
@@ -20,6 +32,61 @@ export default function Home() {
         : [...current, option],
     );
   };
+
+  const toggleOutput = (option: string) => {
+    setSelectedOutputs((current) =>
+      current.includes(option)
+        ? current.filter((item) => item !== option)
+        : [...current, option],
+    );
+  };
+
+  const submitForm = async () => {
+    if (submissionStatus === "sending") return;
+
+    const datos = {
+      proyectoYContacto: projectContact.trim(),
+      plataforma: selectedPlatform,
+      objetivo: selectedGoal,
+      detalleObjetivo: customGoal.trim(),
+      inputs: {
+        seleccionados: selectedInputs,
+        otros: customInputs.trim(),
+      },
+      outputs: {
+        seleccionados: selectedOutputs,
+        otros: customOutputs.trim(),
+      },
+    };
+
+    setSubmissionStatus("sending");
+
+    try {
+      const response = await fetch(FORMSPREE_ENDPOINT, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify(datos),
+      });
+
+      if (!response.ok) {
+        throw new Error("Formspree rechazó el envío");
+      }
+
+      setSubmissionStatus("success");
+    } catch {
+      setSubmissionStatus("error");
+    }
+  };
+
+  const optionButtonClass = (selected: boolean) =>
+    `rounded-xl border px-4 py-3 text-left text-sm font-medium transition-colors ${
+      selected
+        ? "border-primary bg-primary/10 text-primary"
+        : "border-border bg-background text-text hover:border-primary"
+    }`;
 
   return (
     <main className="flex min-h-screen flex-col bg-background text-text transition-colors duration-300">
@@ -104,6 +171,8 @@ export default function Home() {
               <input
                 type="text"
                 placeholder="Nombre de tu proyecto (y tu correo/WhatsApp)"
+                value={projectContact}
+                onChange={(event) => setProjectContact(event.target.value)}
                 className="w-full rounded-xl border border-border bg-background px-4 py-3 text-text focus:border-primary focus:outline-none"
               />
               <div>
@@ -113,7 +182,9 @@ export default function Home() {
                     <button
                       type="button"
                       key={option}
-                      className="rounded-xl border border-border bg-background py-3 text-sm font-medium text-text transition-colors hover:border-primary"
+                      onClick={() => setSelectedPlatform(option)}
+                      aria-pressed={selectedPlatform === option}
+                      className={`${optionButtonClass(selectedPlatform === option)} text-center`}
                     >
                       {option}
                     </button>
@@ -141,7 +212,9 @@ export default function Home() {
                   <button
                     type="button"
                     key={option}
-                    className="w-full rounded-xl border border-border bg-background px-4 py-3 text-left text-sm text-text transition-colors hover:border-primary"
+                    onClick={() => setSelectedGoal(option)}
+                    aria-pressed={selectedGoal === option}
+                    className={`${optionButtonClass(selectedGoal === option)} w-full`}
                   >
                     {option}
                   </button>
@@ -149,6 +222,8 @@ export default function Home() {
                 <input
                   type="text"
                   placeholder="o escriba su problema a solucionar"
+                  value={customGoal}
+                  onChange={(event) => setCustomGoal(event.target.value)}
                   className="w-full rounded-full border border-border bg-background px-5 py-3 text-sm text-text focus:border-primary focus:outline-none"
                 />
               </div>
@@ -193,6 +268,8 @@ export default function Home() {
               <input
                 type="text"
                 placeholder="o escriba su modo de inputs"
+                value={customInputs}
+                onChange={(event) => setCustomInputs(event.target.value)}
                 className="w-full rounded-full border border-border bg-background px-5 py-3 text-sm text-text focus:border-primary focus:outline-none"
               />
             </div>
@@ -213,19 +290,26 @@ export default function Home() {
                   "Mapas en tiempo real",
                   "Alertas automáticas",
                   "Catálogo de ventas",
-                ].map((option) => (
-                  <button
-                    type="button"
-                    key={option}
-                    className="rounded-xl border border-border bg-background px-4 py-3 text-left text-sm font-medium text-text transition-colors hover:border-primary"
-                  >
-                    {option}
-                  </button>
-                ))}
+                ].map((option) => {
+                  const selected = selectedOutputs.includes(option);
+                  return (
+                    <button
+                      type="button"
+                      key={option}
+                      onClick={() => toggleOutput(option)}
+                      aria-pressed={selected}
+                      className={optionButtonClass(selected)}
+                    >
+                      {option}
+                    </button>
+                  );
+                })}
               </div>
               <input
                 type="text"
                 placeholder="o escriba su modo de outputs"
+                value={customOutputs}
+                onChange={(event) => setCustomOutputs(event.target.value)}
                 className="w-full rounded-full border border-border bg-background px-5 py-3 text-sm text-text focus:border-primary focus:outline-none"
               />
             </div>
@@ -251,13 +335,27 @@ export default function Home() {
             ) : (
               <button
                 type="button"
-                onClick={() =>
-                  alert("¡Lógica (Inputs + Outputs) registrada! Te contactaremos en menos de 24h.")
-                }
-                className="rounded-full bg-primary px-6 py-2 font-bold text-[#10141a] shadow-[0_0_15px_rgba(53,224,208,0.4)] transition-transform hover:scale-105"
+                onClick={submitForm}
+                disabled={submissionStatus === "sending"}
+                className="rounded-full bg-primary px-6 py-2 font-bold text-[#10141a] shadow-[0_0_15px_rgba(53,224,208,0.4)] transition-transform hover:scale-105 disabled:cursor-wait disabled:opacity-60"
               >
-                Enviar y cotizar
+                {submissionStatus === "sending"
+                  ? "Enviando..."
+                  : "Enviar y cotizar"}
               </button>
+            )}
+          </div>
+          <div aria-live="polite" className="mt-4 min-h-6 text-sm">
+            {submissionStatus === "success" && (
+              <p className="text-primary">
+                ¡Solicitud enviada! Nos pondremos en contacto contigo pronto.
+              </p>
+            )}
+            {submissionStatus === "error" && (
+              <p className="text-red-500">
+                No se pudo enviar. Revisa que el endpoint de Formspree esté
+                configurado e inténtalo de nuevo.
+              </p>
             )}
           </div>
         </div>
