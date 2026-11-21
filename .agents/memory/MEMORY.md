@@ -1,0 +1,1 @@
+- [Cotizador CAtiT.ai](catit-quote-flow.md) — Usa lenguaje cotidiano; el cliente alpha no entendió “inputs” ni “outputs”.
