@@ -3,33 +3,34 @@
 ## Product intent & audience
 
 - Sitio web (Next.js + TypeScript + Tailwind) para la startup personal de Angel Ccuno Flores: landing + cotizador de proyectos + aviso de privacidad.
-- No existen aún páginas de Login ni Dashboard (el usuario las solicitó; quedan pendientes de crear — la mascota ya tiene mensajes preparados para login).
-- Flujo principal: landing → cotizador (ProjectConfigurator) → contacto con datos del cliente.
+- Flujo principal: landing → cotizador (ProjectConfigurator) → contacto con datos del cliente (envío directo a Formspree).
+- MVP actual: Landing, Cotizador, Aviso de privacidad y Mascota. Login y Dashboard quedaron oficialmente pospuestos a una Fase 2 (los mensajes de la mascota para login ya existen).
 
 ## Brand personality & voice
 
 - Tono amigable y cercano en español; la mascota habla con mensajes de confianza ("¡No te preocupes, tus datos están seguros!").
-- Preocupación por privacidad: se eliminaron datos personales reales (nombre, correo UNSA, teléfono) de placeholders y mensajes de error; se usan ejemplos genéricos.
+- Privacidad como principio: eliminados datos personales reales (nombre, correo UNSA, teléfono); placeholders genéricos ("Ej. Juan Pérez", "tu@correo.com").
 
 ## Visual design & UX direction
 
-- Sistema de espaciado basado en proporción áurea (1.618): definido como subconjunto `golden` en `tailwind.config.js` (NO sobrescribir el `spacing` estándar — rompe alturas/iconos/gaps existentes).
-- Grid asimétrico para secciones principales: `grid-cols-[1fr_1.618fr]` (ej. texto 1.618 / mascota 1).
-- Tipografía (máx. 3 fuentes): Space Grotesk (títulos), Inter (lectura), JetBrains Mono (números/código). Escala tipográfica áurea en CSS globals; H1 `text-balance` y claramente mayor que H2.
-- Un único radio de borde en toda la app (inputs, tarjetas, botones, modales) — no mezclar.
-- Inputs con fondo que resalte sobre el fondo general, borde visible, padding cómodo sin competir con CTAs; estados de enfoque claros.
-- Mascota `<Mascot />`: componente global en `layout.tsx` (evitar duplicar en páginas), fija en esquina inferior derecha, animación de flotación suave, tooltip contextual por sección vía IntersectionObserver, con toggle para ocultar/mostrar.
-- Cumplir contraste WCAG AA/AAA; usar overlays oscuros (`bg-black/50`) o `backdrop-blur` sobre imágenes.
+- Espaciado basado en proporción áurea (1.618) como subconjunto `golden` en `tailwind.config.js` (NO sobrescribir `spacing` estándar).
+- Grid asimétrico: `grid-cols-[1fr_1.618fr]` (ej. texto 1.618 / mascota 1).
+- Tipografía (máx. 3): Space Grotesk (títulos), Inter (lectura), JetBrains Mono (números/código). Escala áurea en globals; H1 `text-balance`, mayor que H2.
+- Un único radio de borde en toda la app; inputs con fondo resaltado, borde visible, foco claro.
+- Mascota `<Mascot />`: solo global en `layout.tsx`, fija abajo-derecha, flotación suave, tooltip contextual por sección (IntersectionObserver), toggle ocultar/mostrar.
+- Contraste WCAG AA/AAA; overlays oscuros (`bg-black/50`) o `backdrop-blur` sobre imágenes.
 
 ## Decisions, constraints & rationale
 
-- Espaciado áureo anidado como `golden` para no romper el sistema de espaciado nativo de Tailwind.
-- Mascota integrada solo globalmente en layout para evitar duplicación.
-- Build: usar webpack (Turbopack falla en esta plataforma); `next` no está en el PATH del paquete — ejecutar vía node con la ruta local; puede requerir reinstalar dependencias del workspace si el directorio se reinicia.
-- Los mensajes de la mascota para login están implementados aunque la página no exista aún.
+- Formspree cableado como constante directa en el componente de contacto: endpoint `https://formspree.io/f/moedwzjd` (público por diseño, no requiere env var). Flujo completo: envío, borrador local, mensajes de éxito/error.
+- Variables de entorno no necesarias para el sitio actual. Cliente de Supabase existe pero no se usa; cuando se use, definir `NEXT_PUBLIC_SUPABASE_URL` y `NEXT_PUBLIC_SUPABASE_ANON_KEY` en `.env.local` (ya excluido de Git).
+- Estado de código verificado: compila en producción y pasa typecheck de TypeScript sin errores; sin datos personales en el código.
+- Build con webpack (Turbopack falla en esta plataforma); `next` no está en el PATH — ejecutar vía node con ruta local; dependencias del workspace se reinstalan con el lockfile existente (`--no-lockfile` falló).
+- Este workspace no es repo Git ni tiene remoto GitHub: el push debe hacerse conectando el repositorio desde el panel del proyecto o por el usuario; commits locales se pierden al terminar el turno.
 
 ## Open questions & assumptions
 
-- ¿Se crearán las páginas de Login/Dashboard solicitadas? Aplicar el mismo sistema de diseño áureo + mascota cuando existan.
-- La imagen de la mascota es un placeholder (búho/robot/geométrico); pendiente definir el personaje final y su GIF/SVG definitivo.
+- Fase 2: crear Login y Dashboard aplicando el sistema áureo + mascota (mensajes de mascota para login ya listos).
+- Imagen de la mascota sigue siendo placeholder; pendiente definir personaje final y su GIF/SVG.
 - Nombre real de la startup por confirmar (usado en el mensaje de bienvenida de la mascota).
+- Pendiente por parte del usuario: conectar el proyecto a un repositorio GitHub para el despliegue.
