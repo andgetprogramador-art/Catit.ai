@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap");
 @import "tailwindcss";
 @config "../tailwind.config.ts";
 
@@ -57,6 +57,11 @@
 
 html {
   scroll-behavior: smooth;
+  /* Golden-ratio typographic scale: 1.618 between steps */
+  --text-step-0: 1rem;
+  --text-step-1: 1.618rem;
+  --text-step-2: 2.618rem;
+  --text-step-3: 4.236rem;
 }
 
 body {

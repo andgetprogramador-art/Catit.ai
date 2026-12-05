@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { Mascot } from "../components/Mascot";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Catit Landing",
+  title: "CAtiT Landing",
   description: "El punto de partida para tu sitio Catit.",
 };
 
@@ -13,7 +14,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es">
-      <body>{children}</body>
+      <body>
+        {children}
+        <Mascot />
+      </body>
     </html>
   );
 }

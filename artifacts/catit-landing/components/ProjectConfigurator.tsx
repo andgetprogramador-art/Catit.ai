@@ -133,7 +133,7 @@ const CONTACT_FIELDS: {
     key: "fullName",
     label: "Nombre completo",
     type: "text",
-    placeholder: "AngelCcuno Flores",
+    placeholder: "Ej. Juan Pérez",
     autoComplete: "name",
     error: "Escribe tu nombre completo.",
   },
@@ -141,7 +141,7 @@ const CONTACT_FIELDS: {
     key: "email",
     label: "Correo electrónico",
     type: "email",
-    placeholder: "accunof@unsa.edu.pe",
+    placeholder: "tu@correo.com",
     autoComplete: "email",
     error: "Escribe un correo electrónico válido.",
   },
@@ -149,15 +149,15 @@ const CONTACT_FIELDS: {
     key: "phone",
     label: "Número de teléfono o WhatsApp",
     type: "tel",
-    placeholder: "+51 960 322 847",
+    placeholder: "+51 999 999 999",
     autoComplete: "tel",
-    error: "Incluye el código de país, por ejemplo +51 960 322 847.",
+    error: "Incluye el código de país, por ejemplo +51 999 999 999.",
   },
   {
     key: "company",
     label: "Nombre de la empresa",
     type: "text",
-    placeholder: "UNSA",
+    placeholder: "Ej. Nombre de tu empresa",
     autoComplete: "organization",
     error: "Escribe el nombre de tu empresa.",
   },
@@ -412,22 +412,22 @@ export function ProjectConfigurator({
 
   return (
     <>
-      <section id="configurador" className="px-6 pb-24 pt-12">
-        <div className="mx-auto max-w-3xl rounded-3xl border border-border bg-surface px-6 py-10 text-center shadow-xl md:px-12">
-          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-primary">
+      <section id="configurador" className="px-golden-2 pb-golden-6 pt-golden-4">
+        <div className="mx-auto max-w-3xl rounded-xl border border-border bg-surface px-golden-3 py-golden-5 text-center shadow-xl md:px-golden-5">
+          <p className="mb-golden-1 text-sm font-semibold uppercase tracking-[0.18em] text-primary">
             Cotizador guiado
           </p>
-          <h2 className="mb-4 text-3xl font-bold">
+          <h2 className="font-display text-balance mb-golden-2 text-3xl font-bold md:text-4xl">
             Cuéntanos qué necesitas, sin tecnicismos.
           </h2>
-          <p className="mx-auto mb-7 max-w-xl text-muted">
+          <p className="mx-auto mb-golden-3 max-w-xl text-muted">
             Responde unas preguntas breves para que podamos entender tu idea y
             preparar una primera conversación.
           </p>
           <button
             type="button"
             onClick={openWizard}
-            className="rounded-full bg-primary px-7 py-3 font-bold text-[#10141a] transition-transform hover:scale-105"
+            className="rounded-full bg-primary px-golden-3 py-golden-2 font-bold text-[#10141a] transition-transform hover:scale-105"
           >
             {hasSavedDraft ? "Retomar mi cotización" : "Empezar cotización"}
           </button>
@@ -543,7 +543,7 @@ export function ProjectConfigurator({
                             <div key={field.key}>
                               <label
                                 htmlFor={`quote-${field.key}`}
-                                className="mb-2 flex items-center justify-between gap-3 text-sm font-semibold"
+                                className="mb-golden-1 flex items-center justify-between gap-3 text-sm font-semibold"
                               >
                                 <span>{field.label}</span>
                                 {isValid && (
@@ -579,7 +579,7 @@ export function ProjectConfigurator({
                                 onBlur={() =>
                                   markContactFieldTouched(field.key)
                                 }
-                                className={`w-full rounded-xl border bg-background px-4 py-3 text-text placeholder:text-muted/70 focus:border-primary focus:outline-none ${
+                                className={`w-full rounded-xl border bg-background/60 px-golden-2 py-golden-2 text-text placeholder:text-muted/70 focus:border-primary focus:outline-none ${
                                   showError
                                     ? "border-red-500"
                                     : "border-border"
@@ -610,7 +610,7 @@ export function ProjectConfigurator({
                         return (
                           <label
                             key={need}
-                            className={`flex cursor-pointer items-start gap-3 rounded-xl border px-4 py-4 transition-colors ${
+                            className={`flex cursor-pointer items-start gap-golden-1 rounded-xl border px-golden-2 py-golden-2 transition-colors ${
                               selected
                                 ? "border-primary bg-primary/10"
                                 : "border-border bg-surface hover:border-primary/60"
@@ -637,7 +637,7 @@ export function ProjectConfigurator({
                       {TIMELINE_OPTIONS.map((timeline) => (
                         <label
                           key={timeline}
-                          className={`flex cursor-pointer items-center gap-3 rounded-xl border px-4 py-4 transition-colors ${
+                          className={`flex cursor-pointer items-center gap-golden-1 rounded-xl border px-golden-2 py-golden-2 transition-colors ${
                             selectedTimeline === timeline
                               ? "border-primary bg-primary/10"
                               : "border-border bg-surface hover:border-primary/60"
@@ -670,7 +670,7 @@ export function ProjectConfigurator({
                       {BUDGET_OPTIONS.map((budget) => (
                         <label
                           key={budget}
-                          className={`flex cursor-pointer items-center gap-3 rounded-xl border px-4 py-4 transition-colors ${
+                          className={`flex cursor-pointer items-center gap-golden-1 rounded-xl border px-golden-2 py-golden-2 transition-colors ${
                             selectedBudget === budget
                               ? "border-primary bg-primary/10"
                               : "border-border bg-surface hover:border-primary/60"

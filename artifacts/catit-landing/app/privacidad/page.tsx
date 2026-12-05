@@ -9,26 +9,26 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <main className="min-h-screen bg-background px-5 py-10 text-text sm:px-8 sm:py-16">
+    <main className="min-h-screen bg-background px-golden-2 py-golden-4 text-text sm:py-golden-6">
       <article className="mx-auto max-w-3xl">
         <Link
           href="/"
-          className="mb-8 inline-flex rounded-full border border-border px-4 py-2 text-sm font-semibold text-primary transition-colors hover:bg-surface"
+          className="mb-golden-3 inline-flex rounded-full border border-border px-golden-2 py-golden-1 text-sm font-semibold text-primary transition-colors hover:bg-surface"
         >
           ‹ Volver a CAtiT.ai
         </Link>
 
-        <div className="rounded-3xl border border-border bg-surface p-6 shadow-xl sm:p-10">
-          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-primary">
+        <div className="rounded-xl border border-border bg-surface p-golden-3 shadow-xl sm:p-golden-5">
+          <p className="mb-golden-1 text-sm font-semibold uppercase tracking-[0.18em] text-primary">
             CAtiT.ai
           </p>
-          <h1 className="mb-6 text-3xl font-extrabold sm:text-4xl">
+          <h1 className="font-display text-balance mb-golden-3 text-3xl font-extrabold sm:text-5xl">
             Aviso de privacidad
           </h1>
 
-          <div className="space-y-7 leading-relaxed text-muted">
+          <div className="space-y-golden-3 leading-relaxed text-muted">
             <section>
-              <h2 className="mb-2 text-lg font-bold text-text">
+              <h2 className="mb-golden-1 text-lg font-bold text-text">
                 Información que compartes
               </h2>
               <p>

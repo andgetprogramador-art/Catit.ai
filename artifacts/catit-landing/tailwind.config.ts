@@ -1,3 +1,15 @@
+const GOLDEN = 1.618;
+
+const goldenStep = (base: number, steps: number) => {
+  let value = base;
+  const values: Record<string, string> = {};
+  for (let i = 1; i <= steps; i += 1) {
+    values[String(i)] = `${value.toFixed(3)}rem`;
+    value *= GOLDEN;
+  }
+  return values;
+};
+
 const config = {
   darkMode: "class",
   content: [
@@ -19,6 +31,37 @@ const config = {
       },
       fontFamily: {
         sans: ["Inter", "sans-serif"],
+        display: ["Space Grotesk", "Inter", "sans-serif"],
+        mono: ["JetBrains Mono", "ui-monospace", "monospace"],
+      },
+      // Golden-ratio spacing: use as p-golden-3, gap-golden-2, py-golden-4, etc.
+      spacing: {
+        golden: goldenStep(0.5, 8),
+      },
+      borderRadius: {
+        DEFAULT: "0.75rem",
+        lg: "1rem",
+        // Single canonical rounding for the whole site
+        xl: "1.25rem",
+        "2xl": "1.25rem",
+        "3xl": "1.25rem",
+      },
+      backgroundImage: {
+        "golden-grid": "linear-gradient(to right, var(--border) 1px, transparent 1px), linear-gradient(to bottom, var(--border) 1px, transparent 1px)",
+      },
+      keyframes: {
+        "mascot-breathe": {
+          "0%, 100%": { transform: "translateY(0) scale(1)" },
+          "50%": { transform: "translateY(-8px) scale(1.03)" },
+        },
+        "tooltip-in": {
+          from: { opacity: "0", transform: "translateY(6px) scale(0.96)" },
+          to: { opacity: "1", transform: "translateY(0) scale(1)" },
+        },
+      },
+      animation: {
+        "mascot-breathe": "mascot-breathe 4s ease-in-out infinite",
+        "tooltip-in": "tooltip-in 250ms ease-out both",
       },
     },
   },
