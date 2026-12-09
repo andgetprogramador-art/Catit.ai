@@ -1,194 +1,149 @@
-"use client";
+import {
+  ArrowDown,
+  ArrowRight,
+  ArrowUpRight,
+  Sparkles,
+} from "lucide-react";
 
-import { useEffect, useState } from "react";
-import Link from "next/link";
-import { ProjectConfigurator } from "../components/ProjectConfigurator";
+import Sidebar from "@/components/Sidebar";
+import MascotStage from "@/components/MascotStage";
+import BentoGrid from "@/components/BentoGrid";
 
-export default function Home() {
-  const [isDark, setIsDark] = useState(true);
-  const [isQuoteOpen, setIsQuoteOpen] = useState(false);
+import { siteConfig } from "@/utils/siteConfig";
 
-  useEffect(() => {
-    const root = document.documentElement;
-    root.classList.toggle("dark", isDark);
-    root.classList.toggle("light", !isDark);
-  }, [isDark]);
-
+export default function HomePage() {
   return (
-    <main className="flex min-h-screen flex-col bg-background text-text transition-colors duration-300">
-      <nav className="sticky top-0 z-40 w-full border-b border-border bg-surface/80 backdrop-blur-md">
-        <div className="mx-auto flex h-20 max-w-6xl items-center justify-between px-golden-2 md:px-golden-3">
-          <a href="#inicio" className="flex items-center gap-golden-1" aria-label="CAtiT.ai, inicio">
-            <img
-              src="/logo.png"
-              alt="CAtiT.ai Logo"
-              className="h-10 w-10 rounded-full bg-white p-1 object-contain"
-            />
-            <span className="font-display text-xl font-bold tracking-tight">CAtiT.ai</span>
-          </a>
+    <div className="site-background min-h-screen">
+      <Sidebar />
 
-          <div className="hidden items-center gap-golden-3 text-sm font-medium text-muted md:flex">
-            <a href="#agencia" className="transition-colors hover:text-primary">
-              Hacemos tu App
-            </a>
-            <a href="#saas" className="transition-colors hover:text-primary">
-              Productos
-            </a>
+      <main className="min-h-screen pt-[72px] md:ml-[264px] md:pt-0">
+        {/* =========================================
+            HERO
+        ========================================= */}
+
+        <section
+          id="inicio"
+          className="section-shell flex min-h-[calc(100svh-72px)] flex-col items-center justify-center py-14 text-center md:min-h-screen md:py-16"
+        >
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-catit-primary/20 bg-catit-primary/[0.06] px-4 py-2">
+            <Sparkles size={13} className="text-catit-primary" />
+
+            <span className="text-[9px] font-bold tracking-[0.2em] text-catit-primary sm:text-[10px]">
+              {siteConfig.hero.eyebrow}
+            </span>
           </div>
 
-          <div className="flex items-center gap-golden-1 sm:gap-golden-2">
-            <button
-              type="button"
-              onClick={() => setIsDark((current) => !current)}
-              className="rounded-full border border-border bg-surface p-2 text-text transition-colors hover:text-primary"
-              aria-label={isDark ? "Activar modo claro" : "Activar modo oscuro"}
-              aria-pressed={!isDark}
-              title="Cambiar tema"
-            >
-              {isDark ? "☀️" : "🌙"}
-            </button>
-            <button
-              type="button"
-              onClick={() => setIsQuoteOpen(true)}
-              className="rounded-full bg-primary px-golden-2 py-2 text-sm font-semibold text-[#10141a] transition-transform hover:scale-105"
-            >
-              Cotizar Proyecto
-            </button>
-          </div>
-        </div>
-      </nav>
+          <div className="w-full max-w-3xl">
+            <MascotStage className="mx-auto max-w-[560px]" />
 
-      <section
-        id="inicio"
-        className="relative px-golden-2 pb-[calc(0.5rem*1.618*6)] pt-[calc(0.5rem*1.618*8)]"
-      >
-        <div className="mx-auto grid max-w-6xl items-center gap-golden-5 lg:grid-cols-[1.618fr_1fr]">
-          <div className="space-y-golden-2 text-center lg:text-left">
-            <div className="inline-block rounded-full border border-border bg-surface px-golden-2 py-golden-1 text-sm font-semibold text-primary">
-              Software a la medida
-            </div>
-            <h1 className="font-display text-balance text-5xl leading-[1.1] font-extrabold tracking-tight md:text-7xl">
-              Construimos el software que{" "}
-              <span className="text-primary">tu operación</span> necesita.
+            <h1 className="mt-1 text-4xl font-bold leading-[1.12] tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl">
+              {siteConfig.hero.title}
+              <span className="gradient-text mt-2 block">
+                {siteConfig.hero.highlight}
+              </span>
             </h1>
-            <p className="mx-auto max-w-2xl text-lg leading-relaxed text-muted md:text-xl lg:mx-0">
-              No necesitas saber de programación ni diseño. Tú defines qué entra
-              y qué sale; de toda la ingeniería, interfaces y servidores nos
-              encargamos nosotros.
+
+            <p className="mx-auto mt-6 max-w-2xl text-sm leading-7 text-catit-muted sm:text-base md:text-lg">
+              {siteConfig.hero.description}
             </p>
-            <div className="flex flex-wrap justify-center gap-golden-2 lg:justify-start">
-              <button
-                type="button"
-                onClick={() => setIsQuoteOpen(true)}
-                className="rounded-full bg-primary px-golden-3 py-golden-2 font-bold text-[#10141a] transition-transform hover:scale-105"
-              >
-                Cotizar mi proyecto
-              </button>
-              <a
-                href="#saas"
-                className="rounded-full border border-border px-golden-3 py-golden-2 font-semibold text-text transition-colors hover:border-primary hover:text-primary"
-              >
-                Ver productos
+
+            <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+              <a href="#contacto" className="btn-primary">
+                {siteConfig.hero.primaryCta}
+                <ArrowUpRight size={17} />
+              </a>
+
+              <a href="#soluciones" className="btn-secondary">
+                {siteConfig.hero.secondaryCta}
+                <ArrowRight size={16} />
               </a>
             </div>
-          </div>
 
-          <figure className="relative mx-auto flex max-w-sm items-center justify-center rounded-xl border border-border bg-surface/60 p-golden-3 shadow-2xl">
-            <img
-              src="/mascota.png"
-              alt="Mascota CAtiT"
-              className="h-auto w-full animate-float rounded-xl object-contain"
-            />
-          </figure>
-        </div>
-      </section>
-
-      <ProjectConfigurator
-        isOpen={isQuoteOpen}
-        onOpen={() => setIsQuoteOpen(true)}
-        onClose={() => setIsQuoteOpen(false)}
-      />
-
-      <section id="saas" className="border-y border-border bg-surface px-golden-2 py-golden-6">
-        <div className="mx-auto max-w-6xl">
-          <div className="mb-golden-5 text-center">
-            <div className="mb-golden-2 inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent/10 px-golden-2 py-golden-1 text-sm font-bold text-accent">
-              <span className="animate-pulse" aria-hidden="true">
-                🚧
-              </span>
-              En construcción (WIP)
+            <div className="mt-12 flex items-center justify-center gap-2 text-[10px] font-medium tracking-[0.16em] text-catit-muted">
+              <span className="h-1.5 w-1.5 rounded-full bg-catit-primary" />
+              IDEAS · INGENIERÍA · TECNOLOGÍA
             </div>
-            <h2 className="font-display text-balance mb-golden-2 text-4xl font-bold md:text-5xl">
-              Nuestro Portafolio de Productos
-            </h2>
-            <p className="mx-auto max-w-2xl text-muted">
-              No solo desarrollamos esta plataforma SaaS: en CAtiT.ai estamos
-              trabajando en un portafolio de productos propios y soluciones de
-              propiedad intelectual.
-            </p>
           </div>
 
-          <div className="grid gap-golden-3 md:grid-cols-2 lg:grid-cols-3">
-            <article className="group relative overflow-hidden rounded-xl border border-primary/30 bg-background p-golden-3 transition-transform hover:-translate-y-1">
-              <div className="absolute top-0 right-0 rounded-bl-lg bg-primary px-3 py-1 text-xs font-bold text-[#10141a]">
-                En Desarrollo
-              </div>
-              <div className="mb-golden-2 text-3xl" aria-hidden="true">
-                🚛
-              </div>
-              <h3 className="font-display mb-golden-1 text-lg font-bold">Proyecto CAtiT.ai (SaaS)</h3>
-              <p className="text-sm leading-relaxed text-muted">
-                Plataforma de gestión operativa, flotas e industria. Captura y
-                valida datos en 6 pasos.
-              </p>
-            </article>
+          <a
+            href="#soluciones"
+            aria-label="Desplazarse a soluciones"
+            className="mt-10 grid h-10 w-10 place-items-center rounded-full border border-white/10 text-catit-muted transition hover:border-catit-primary/40 hover:text-catit-primary"
+          >
+            <ArrowDown size={17} />
+          </a>
+        </section>
 
-            {[
-              { icon: "📅", title: "Red Social de Eventos", description: "Conectando personas a través de experiencias y planificación inteligente." },
-              { icon: "💻", title: "Asistente Virtual de Escritorio", description: "Potenciando la productividad diaria directamente en tu PC o Mac." },
-              { icon: "🤖", title: "Asistente Virtual Personal", description: "Tu secretario inteligente para la vida diaria." },
-              { icon: "🧠", title: "Extensión de Redes Neuronales", description: "Herramientas avanzadas de IA para entornos específicos." },
-              { icon: "🎮", title: "Juego en 2D", description: "Explorando nuevas formas de interacción digital y entretenimiento." },
-            ].map((product) => (
-              <article
-                key={product.title}
-                className="rounded-xl border border-border bg-background p-golden-3 transition-transform hover:-translate-y-1"
-              >
-                <div className="mb-golden-2 text-3xl" aria-hidden="true">{product.icon}</div>
-                <h3 className="font-display mb-golden-1 text-lg font-bold">{product.title}</h3>
-                <p className="text-sm leading-relaxed text-muted">{product.description}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
+        {/* =========================================
+            BENTO GRID / BUSINESS LINES
+        ========================================= */}
 
-      <footer className="border-t border-border bg-background px-golden-2 py-golden-4">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-golden-2 text-sm text-muted md:flex-row">
-          <div className="flex items-center gap-golden-1">
-            <img
-              src="/logo.png"
-              alt="CAtiT.ai Logo"
-              className="h-10 w-10 rounded-full bg-white p-1 object-contain"
+        <section className="section-shell section-spacing">
+          <BentoGrid />
+        </section>
+
+        {/* =========================================
+            CONTACT
+        ========================================= */}
+
+        <section
+          id="contacto"
+          className="section-shell pb-24 pt-10"
+        >
+          <div className="relative overflow-hidden rounded-[28px] border border-catit-primary/20 bg-gradient-to-br from-[#15343B] via-[#10242D] to-[#101820] p-7 shadow-glow sm:p-10 md:p-14">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-catit-primary/10 blur-3xl"
             />
-            <span>© 2026 CAtiT.ai. Todos los derechos reservados.</span>
+
+            <div className="relative max-w-2xl">
+              <p className="eyebrow mb-4">
+                {siteConfig.sections.contact.eyebrow}
+              </p>
+
+              <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl md:text-5xl">
+                {siteConfig.sections.contact.title}
+              </h2>
+
+              <p className="mt-5 max-w-xl leading-relaxed text-catit-muted">
+                {siteConfig.sections.contact.description}
+              </p>
+
+              <a
+                href="#inicio"
+                className="btn-primary mt-8"
+              >
+                {siteConfig.sections.contact.cta}
+                <ArrowUpRight size={17} />
+              </a>
+
+              <p className="mt-5 text-xs text-catit-muted">
+                TARKY · Tu compañero para explorar y construir.
+              </p>
+            </div>
           </div>
-          <div className="flex gap-golden-2">
-            <Link
-              href="/privacidad"
-              className="transition-colors hover:text-text"
+        </section>
+
+        {/* =========================================
+            FOOTER
+        ========================================= */}
+
+        <footer className="border-t border-white/[0.07]">
+          <div className="section-shell flex flex-col items-center justify-between gap-3 py-7 text-center sm:flex-row sm:text-left">
+            <p className="text-xs text-catit-muted">
+              © {new Date().getFullYear()} CAtiT.ai. Todos los derechos reservados.
+            </p>
+
+            <a
+              href="#inicio"
+              className="inline-flex items-center gap-2 text-xs text-catit-muted transition hover:text-catit-primary"
             >
-              Aviso de Privacidad
-            </Link>
-            <a href="#" className="transition-colors hover:text-text">
-              Términos de Uso
-            </a>
-            <a href="#" className="transition-colors hover:text-text">
-              Política de Cookies
+              Volver al inicio
+              <ArrowUpRight size={13} />
             </a>
           </div>
-        </div>
-      </footer>
-    </main>
+        </footer>
+      </main>
+    </div>
   );
 }

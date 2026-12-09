@@ -1,10 +1,19 @@
 import type { Metadata } from "next";
-import { Mascot } from "../components/Mascot";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "CAtiT Landing",
-  description: "El punto de partida para tu sitio Catit.",
+  title: "CAtiT.ai | Tu idea. Nuestra ingeniería.",
+  description:
+    "Diseñamos y desarrollamos aplicaciones, soluciones web y productos tecnológicos a medida.",
+  applicationName: "CAtiT.ai",
+  metadataBase: new URL("https://catit.ai"),
+  openGraph: {
+    title: "CAtiT.ai | Tu idea. Nuestra ingeniería.",
+    description:
+      "Desarrollo tecnológico a medida. Ideas que se convierten en soluciones reales.",
+    siteName: "CAtiT.ai",
+    type: "website",
+  },
 };
 
 export default function RootLayout({
@@ -14,10 +23,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es">
-      <body>
-        {children}
-        <Mascot />
-      </body>
+      <body>{children}</body>
     </html>
   );
 }
