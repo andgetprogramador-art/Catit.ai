@@ -1,110 +1,81 @@
+
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
+import Image from "next/image";
 
-type SectionMessage = {
-  id: string;
-  message: string;
+type MascotStageProps = {
+  imageSrc?: string;
+  alt?: string;
+  className?: string;
 };
 
-const SECTION_MESSAGES: SectionMessage[] = [
-  { id: "inicio", message: "¡Hola! Bienvenido a CAtiT.ai" },
-  { id: "saas", message: "Mira todo lo que estamos construyendo" },
-  { id: "configurador", message: "¡No te preocupes, tus datos están seguros!" },
-  { id: "login", message: "Ingresa para ver tus proyectos" },
-];
+export default function MascotStage({
+  imageSrc = "/mascot/tarky-placeholder.png",
+  alt = "TARKY, el asistente virtual de CAtiT.ai",
+  className = "",
+}: MascotStageProps) {
+  const [isJumping, setIsJumping] = useState(false);
 
-const DEFAULT_MESSAGE = "¡Hola! Bienvenido a CAtiT.ai";
+  const handleMascotClick = () => {
+    if (isJumping) return;
 
-export function Mascot() {
-  const [message, setMessage] = useState(DEFAULT_MESSAGE);
-  const [isVisible, setIsVisible] = useState(true);
-  const [isTooltipOpen, setIsTooltipOpen] = useState(false);
-  const observerRef = useRef<IntersectionObserver | null>(null);
+    setIsJumping(true);
 
-  useEffect(() => {
-    const sections = SECTION_MESSAGES
-      .map(({ id }) => document.getElementById(id))
-      .filter((section): section is HTMLElement => section !== null);
-
-    if (sections.length === 0) return;
-
-    observerRef.current?.disconnect();
-    observerRef.current = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-
-        if (visible) {
-          const match = SECTION_MESSAGES.find(
-            ({ id }) => id === visible.target.id,
-          );
-          if (match) setMessage(match.message);
-        }
-      },
-      { threshold: [0.25, 0.5] },
-    );
-
-    sections.forEach((section) => observerRef.current?.observe(section));
-    return () => observerRef.current?.disconnect();
-  }, []);
-
-  const toggleVisibility = () => setIsVisible((current) => !current);
-  const hideMascot = () => {
-    setIsVisible(false);
-    setIsTooltipOpen(false);
+    window.setTimeout(() => {
+      setIsJumping(false);
+    }, 650);
   };
 
   return (
-    <>
-      {isVisible && (
-        <div className="fixed right-[calc(0.5rem*1.618*2)] bottom-[calc(0.5rem*1.618*2)] z-50 flex items-end gap-2">
-          {isTooltipOpen && (
-            <div
-              role="status"
-              className="animate-tooltip-in max-w-56 rounded-xl border border-border bg-surface/95 px-4 py-3 text-sm font-medium text-text shadow-xl backdrop-blur"
-            >
-              {message}
-            </div>
-          )}
-          <div className="flex flex-col items-center gap-1">
-            <button
-              type="button"
-              onClick={() => setIsTooltipOpen((current) => !current)}
-              onMouseEnter={() => setIsTooltipOpen(true)}
-              onMouseLeave={() => setIsTooltipOpen(false)}
-              aria-label="Mascota CAtiT: haz clic para ver un consejo"
-              className="animate-mascot-breathe block h-14 w-14 overflow-hidden rounded-full border border-primary/40 bg-surface shadow-xl transition-transform hover:scale-110"
-            >
-              <img
-                src="/mascota.png"
-                alt=""
-                aria-hidden="true"
-                className="h-full w-full object-cover"
-              />
-            </button>
-            <button
-              type="button"
-              onClick={hideMascot}
-              aria-label="Ocultar mascota"
-              className="text-xs text-muted transition-colors hover:text-text"
-            >
-              Ocultar
-            </button>
-          </div>
-        </div>
-      )}
-      {!isVisible && (
-        <button
-          type="button"
-          onClick={toggleVisibility}
-          aria-label="Mostrar mascota"
-          className="fixed right-6 bottom-6 z-50 h-9 w-9 rounded-full border border-border bg-surface/90 text-muted shadow-lg backdrop-blur transition-colors hover:text-text"
-        >
-          🐱
-        </button>
-      )}
-    </>
+    <div
+      className={`mascot-stage ${className}`}
+      aria-label="Escenario visual de TARKY"
+    >
+      {/* FUTURO: reemplazar este bloque por React Three Fiber Canvas */}
+      <div className="mascot-glow" aria-hidden="true" />
+
+      <button
+        type="button"
+        onClick={handleMascotClick}
+        aria-label="Interactuar con TARKY"
+        className="relative z-10 grid cursor-pointer place-items-center rounded-full focus-visible:outline-none"
+      >
+        <Image
+          src={imageSrc}
+          alt={alt}
+          width={600}
+          height={600}
+          priority
+          className={`mascot-image ${
+            isJumping ? "mascot-jump" : ""
+          }`}
+        />
+      </button>
+
+      <style jsx>{`
+        .mascot-jump {
+          animation: mascot-jump 650ms cubic-bezier(0.2, 0.8, 0.3, 1);
+        }
+
+        @keyframes mascot-jump {
+          0% {
+            transform: translateY(0) scale(1);
+          }
+
+          35% {
+            transform: translateY(-48px) scale(1.04);
+          }
+
+          65% {
+            transform: translateY(-22px) scale(1.02);
+          }
+
+          100% {
+            transform: translateY(0) scale(1);
+          }
+        }
+      `}</style>
+    </div>
   );
 }
