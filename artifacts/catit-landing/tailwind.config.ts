@@ -20,14 +20,17 @@ const config = {
   theme: {
     extend: {
       colors: {
-        background: "var(--bg)",
-        surface: "var(--surface)",
+        background: "var(--color-background)",
+        surface: "var(--color-surface)",
         primary: "#35e0d0",
         secondary: "#8cf6f8",
-        text: "var(--text)",
-        muted: "var(--muted)",
-        border: "var(--border)",
+        text: "var(--color-text)",
+        muted: "var(--color-text-secondary)",
+        border: "var(--color-border)",
         accent: "#ff7059",
+        "catit-primary": "#35e0d0",
+        "catit-primary-light": "#8cf6f8",
+        "catit-muted": "#6f858e",
       },
       fontFamily: {
         sans: ["Inter", "sans-serif"],
@@ -45,6 +48,7 @@ const config = {
         xl: "1.25rem",
         "2xl": "1.25rem",
         "3xl": "1.25rem",
+        card: "var(--radius-card)",
       },
       backgroundImage: {
         "golden-grid": "linear-gradient(to right, var(--border) 1px, transparent 1px), linear-gradient(to bottom, var(--border) 1px, transparent 1px)",
@@ -62,6 +66,9 @@ const config = {
       animation: {
         "mascot-breathe": "mascot-breathe 4s ease-in-out infinite",
         "tooltip-in": "tooltip-in 250ms ease-out both",
+      },
+      boxShadow: {
+        glow: "var(--shadow-glow)",
       },
     },
   },

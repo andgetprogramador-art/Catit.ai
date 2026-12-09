@@ -1,17 +1,23 @@
+"use client";
+
 import {
   ArrowDown,
   ArrowRight,
   ArrowUpRight,
   Sparkles,
 } from "lucide-react";
+import { useState } from "react";
 
 import Sidebar from "@/components/Sidebar";
 import MascotStage from "@/components/MascotStage";
 import BentoGrid from "@/components/BentoGrid";
+import { ProjectConfigurator } from "@/components/ProjectConfigurator";
 
 import { siteConfig } from "@/utils/siteConfig";
 
 export default function HomePage() {
+  const [isQuoteOpen, setIsQuoteOpen] = useState(false);
+
   return (
     <div className="site-background min-h-screen">
       <Sidebar />
@@ -48,7 +54,7 @@ export default function HomePage() {
             </p>
 
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <a href="#contacto" className="btn-primary">
+              <a href="#contacto" className="btn-primary" onClick={() => setIsQuoteOpen(true)}>
                 {siteConfig.hero.primaryCta}
                 <ArrowUpRight size={17} />
               </a>
@@ -110,8 +116,9 @@ export default function HomePage() {
               </p>
 
               <a
-                href="#inicio"
+                href="#contacto"
                 className="btn-primary mt-8"
+                onClick={() => setIsQuoteOpen(true)}
               >
                 {siteConfig.sections.contact.cta}
                 <ArrowUpRight size={17} />
@@ -143,6 +150,12 @@ export default function HomePage() {
             </a>
           </div>
         </footer>
+
+        <ProjectConfigurator
+          isOpen={isQuoteOpen}
+          onOpen={() => setIsQuoteOpen(true)}
+          onClose={() => setIsQuoteOpen(false)}
+        />
       </main>
     </div>
   );
