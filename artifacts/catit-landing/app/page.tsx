@@ -6,17 +6,69 @@ import {
   ArrowUpRight,
   Sparkles,
 } from "lucide-react";
-import { useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 
 import Sidebar from "@/components/Sidebar";
 import MascotStage from "@/components/MascotStage";
 import BentoGrid from "@/components/BentoGrid";
 import { ProjectConfigurator } from "@/components/ProjectConfigurator";
 
+import { useActiveSection } from "@/hooks/useActiveSection";
+import {
+  TARKY_SECTION_IDS,
+  tarkyMessages,
+  tarkyMoodBySection,
+  type TarkySectionId,
+} from "@/utils/tarkyMessages";
+
 import { siteConfig } from "@/utils/siteConfig";
 
 export default function HomePage() {
   const [isQuoteOpen, setIsQuoteOpen] = useState(false);
+  const activeSection = useActiveSection(TARKY_SECTION_IDS);
+  const [isTarkyMessageOpen, setIsTarkyMessageOpen] = useState(false);
+  const [hasAutoGreeted, setHasAutoGreeted] = useState(false);
+  const [messageIndex, setMessageIndex] = useState(0);
+
+  const sectionMessages = tarkyMessages[activeSection as TarkySectionId];
+  const tarkyMessage = sectionMessages[messageIndex % sectionMessages.length];
+  const tarkyMood = tarkyMoodBySection[activeSection as TarkySectionId];
+
+  useEffect(() => {
+    setMessageIndex(0);
+  }, [activeSection]);
+
+  // One discreet automatic welcome on first visit to the hero.
+  useEffect(() => {
+    if (hasAutoGreeted || activeSection !== "inicio") return;
+
+    const timer = window.setTimeout(() => {
+      setIsTarkyMessageOpen(true);
+      setHasAutoGreeted(true);
+    }, 1800);
+
+    return () => window.clearTimeout(timer);
+  }, [activeSection, hasAutoGreeted]);
+
+  const handleToggleTarkyMessage = useCallback(() => {
+    setIsTarkyMessageOpen((isOpen) => {
+      if (isOpen) {
+        return false;
+      }
+      setMessageIndex((current) => current + 1);
+      return true;
+    });
+  }, []);
+
+  const mascotProps = useMemo(
+    () => ({
+      message: tarkyMessage,
+      isMessageOpen: isTarkyMessageOpen,
+      mood: tarkyMood,
+      onToggleMessage: handleToggleTarkyMessage,
+    }),
+    [tarkyMessage, isTarkyMessageOpen, tarkyMood, handleToggleTarkyMessage],
+  );
 
   return (
     <div className="site-background min-h-screen">
@@ -40,7 +92,7 @@ export default function HomePage() {
           </div>
 
           <div className="w-full max-w-3xl">
-            <MascotStage className="mx-auto max-w-[560px]" />
+            <MascotStage className="mx-auto max-w-[560px]" {...mascotProps} />
 
             <h1 className="mt-1 text-4xl font-bold leading-[1.12] tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl">
               {siteConfig.hero.title}
