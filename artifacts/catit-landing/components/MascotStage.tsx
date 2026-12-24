@@ -24,7 +24,7 @@ const moodAnimation: Record<TarkyMood, string> = {
 };
 
 export default function MascotStage({
-  imageSrc = "/mascot/tarky-placeholder.png",
+  imageSrc = "/mascota.png",
   alt = "TARKY, el asistente virtual de CAtiT.ai",
   className = "",
   message = null,
@@ -33,6 +33,7 @@ export default function MascotStage({
   onToggleMessage,
 }: MascotStageProps) {
   const [isJumping, setIsJumping] = useState(false);
+  const [imageFailed, setImageFailed] = useState(false);
 
   const handleMascotClick = () => {
     if (isJumping) return;
@@ -77,16 +78,26 @@ export default function MascotStage({
         onClick={handleMascotClick}
         aria-label="Interactuar con TARKY"
         aria-expanded={message ? isMessageOpen : undefined}
-        className="relative z-10 grid cursor-pointer place-items-center rounded-full focus-visible:outline-none"
+        className="relative z-10 grid cursor-pointer place-items-center overflow-hidden rounded-3xl border border-catit-primary/20 bg-white/[0.03] p-4 focus-visible:outline-none"
       >
-        <Image
-          src={imageSrc}
-          alt={alt}
-          width={600}
-          height={600}
-          priority
-          className={`mascot-image ${moodClass}`}
-        />
+        {imageFailed ? (
+          <span
+            aria-hidden="true"
+            className="mascot-image grid place-items-center text-6xl"
+          >
+            🤖
+          </span>
+        ) : (
+          <Image
+            src={imageSrc}
+            alt={alt}
+            width={600}
+            height={600}
+            priority
+            onError={() => setImageFailed(true)}
+            className={`mascot-image ${moodClass}`}
+          />
+        )}
       </button>
 
       <style jsx>{`

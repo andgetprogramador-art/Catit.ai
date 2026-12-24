@@ -13,28 +13,91 @@
   --color-surface: #14212a;
   --color-surface-hover: #1b2b35;
 
-  --color-primary: #35e0d0;
+  --color-primary: #0b8f85;
   --color-primary-light: #8cf6f8;
   --color-primary-dark: #159d9a;
 
-  --color-text: #f4f7f6;
-  --color-text-secondary: #a6b7bd;
-  --color-text-muted: #6f858e;
+  --color-text: #12222a;
+  --color-text-secondary: #3f565f;
+  --color-text-muted: #5d727b;
 
-  --color-border: rgba(180, 220, 225, 0.12);
-  --color-border-active: rgba(53, 224, 208, 0.42);
+  --color-border: rgba(16, 42, 52, 0.14);
+  --color-border-active: rgba(11, 143, 133, 0.5);
 
-  --glass-background: rgba(18, 32, 41, 0.72);
-  --glass-border: rgba(180, 220, 225, 0.14);
+  --glass-background: rgba(255, 255, 255, 0.82);
+  --glass-border: rgba(16, 42, 52, 0.12);
   --glass-blur: 18px;
 
-  --shadow-soft: 0 12px 40px rgba(0, 0, 0, 0.22);
-  --shadow-glow: 0 0 35px rgba(53, 224, 208, 0.15);
+  --shadow-soft: 0 12px 40px rgba(10, 40, 48, 0.12);
+  --shadow-glow: 0 0 35px rgba(11, 143, 133, 0.12);
+
+  --logo-canvas: #ffffff;
 
   --radius-card: 24px;
   --radius-control: 14px;
 
   --sidebar-width: 264px;
+}
+
+:root.dark {
+  color-scheme: dark;
+
+  --color-primary: #35e0d0;
+  --color-text: #f4f7f6;
+  --color-text-secondary: #a6b7bd;
+  --color-text-muted: #6f858e;
+  --color-border: rgba(180, 220, 225, 0.12);
+  --color-border-active: rgba(53, 224, 208, 0.42);
+
+  --glass-background: rgba(18, 32, 41, 0.72);
+  --glass-border: rgba(180, 220, 225, 0.14);
+
+  --shadow-soft: 0 12px 40px rgba(0, 0, 0, 0.22);
+  --shadow-glow: 0 0 35px rgba(53, 224, 208, 0.15);
+
+  --logo-canvas: #14212a;
+}
+
+/* Light-mode equivalents for the dark-only utility colors. */
+:root:not(.dark) .text-white {
+  color: var(--color-text);
+}
+
+:root:not(.dark) .bg-black\/20 {
+  background-color: rgba(255, 255, 255, 0.6);
+}
+
+:root:not(.dark) .bg-white\/[0.035],
+:root:not(.dark) .bg-white\/[0.04],
+:root:not(.dark) .bg-white\/[0.06] {
+  background-color: rgba(16, 42, 52, 0.05);
+}
+
+:root:not(.dark) .border-white\/10 {
+  border-color: var(--color-border);
+}
+
+:root:not(.dark) .glass-card {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.95),
+    rgba(240, 248, 248, 0.92)
+  );
+}
+
+:root:not(.dark) .site-background {
+  background:
+    radial-gradient(
+      ellipse at 68% 12%,
+      rgba(11, 143, 133, 0.08),
+      transparent 34%
+    ),
+    radial-gradient(
+      ellipse at 18% 65%,
+      rgba(26, 75, 91, 0.07),
+      transparent 38%
+    ),
+    var(--color-background);
 }
 
 /* =====================================================
@@ -157,7 +220,7 @@ button {
   padding: 0 22px;
   border: 1px solid transparent;
   border-radius: var(--radius-control);
-  background: linear-gradient(120deg, #35e0d0, #72f2e7);
+  background: linear-gradient(120deg, var(--color-primary), var(--color-primary-light));
   color: #062023;
   font-weight: 700;
   text-decoration: none;

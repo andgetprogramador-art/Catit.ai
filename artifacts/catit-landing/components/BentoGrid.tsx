@@ -11,6 +11,15 @@ import {
 
 import { siteConfig, type FeatureIcon } from "@/utils/siteConfig";
 
+function explorarHref(featureId: string) {
+  if (featureId === "custom-development") {
+    return "/?tipo=medida#configurador";
+  }
+  return featureId === "own-products"
+    ? "#productos"
+    : "#innovacion";
+}
+
 const featureIcons = {
   code: Code2,
   package: Package,
@@ -56,7 +65,7 @@ export default function BentoGrid() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
           {siteConfig.features.map((feature) => {
             const Icon = featureIcons[feature.icon];
             const styles = accentStyles[feature.accent];
@@ -102,7 +111,7 @@ export default function BentoGrid() {
                   </p>
 
                   <div className="mt-5 flex flex-wrap gap-2">
-                    {feature.tags.map((tag) => (
+                    {feature.tags.slice(0, 3).map((tag) => (
                       <span
                         key={tag}
                         className="rounded-full border border-white/10 bg-white/[0.035] px-3 py-1.5 text-[10px] text-catit-muted"
@@ -114,7 +123,7 @@ export default function BentoGrid() {
                 </div>
 
                 <a
-                  href={feature.href}
+                  href={explorarHref(feature.id)}
                   className="relative mt-8 inline-flex w-fit items-center gap-2 text-sm font-semibold text-white transition-colors hover:text-catit-primary"
                 >
                   Explorar
@@ -130,7 +139,7 @@ export default function BentoGrid() {
       </section>
 
       {/* INNOVATION LAB */}
-      <section className="glass-panel overflow-hidden rounded-card p-6 md:p-8">
+      <section className="glass-panel overflow-hidden rounded-card border-dashed p-6 md:p-8">
         <div className="mb-7 flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div className="max-w-xl">
             <div className="mb-3 flex items-center gap-2">

@@ -314,7 +314,7 @@ export function ProjectConfigurator({
   };
 
   const continueToNextStep = () => {
-    if (formStep === 0) {
+    if (formStep === 3) {
       setTouchedFields({
         fullName: true,
         email: true,
@@ -324,9 +324,9 @@ export function ProjectConfigurator({
       if (!isContactValid) return;
     }
 
-    if (formStep === 1 && selectedNeeds.length === 0) return;
-    if (formStep === 2 && !selectedTimeline) return;
-    if (formStep === 3 && !selectedBudget) return;
+    if (formStep === 0 && selectedNeeds.length === 0) return;
+    if (formStep === 1 && !selectedTimeline) return;
+    if (formStep === 2 && !selectedBudget) return;
 
     saveDraft({ ...draft, formStep: Math.min(4, formStep + 1) });
   };
@@ -383,26 +383,26 @@ export function ProjectConfigurator({
 
   const stepTitle =
     formStep === 0
-      ? "Información de contacto"
+      ? "¿Qué necesitas construir o resolver?"
       : formStep === 1
-        ? `Hola, ${firstName}: ¿Qué necesitas construir o resolver?`
+        ? "¿Para cuándo lo necesitas operando?"
         : formStep === 2
-          ? "¿Para cuándo lo necesitas operando?"
-          : formStep === 3
-            ? "¿Cuál es el presupuesto definido?"
-            : "Política de privacidad";
+          ? "¿Cuál es el presupuesto definido?"
+            : formStep === 3
+          ? "Información de contacto"
+          : "Política de privacidad";
 
   const progressSegments = formStep === 4 ? 5 : formStep;
 
   const canContinue =
     formStep === 0
-      ? isContactValid
+      ? selectedNeeds.length > 0
       : formStep === 1
-        ? selectedNeeds.length > 0
+        ? Boolean(selectedTimeline)
         : formStep === 2
-          ? Boolean(selectedTimeline)
+          ? Boolean(selectedBudget)
           : formStep === 3
-            ? Boolean(selectedBudget)
+            ? isContactValid
             : true;
 
   const handleDialogCancel = (event: SyntheticEvent<HTMLDialogElement>) => {
@@ -421,8 +421,8 @@ export function ProjectConfigurator({
             Cuéntanos qué necesitas, sin tecnicismos.
           </h2>
           <p className="mx-auto mb-golden-3 max-w-xl text-muted">
-            Responde unas preguntas breves para que podamos entender tu idea y
-            preparar una primera conversación.
+            Responde unas preguntas breves y recibe un resumen de alcance y
+            rango estimado sin compromiso.
           </p>
           <button
             type="button"
@@ -522,7 +522,100 @@ export function ProjectConfigurator({
                   </h1>
 
                   {formStep === 0 && (
-                    <div className="space-y-5">
+                    <fieldset className="space-y-3">
+                      <legend className="mb-4 text-muted">
+                        Selecciona todas las que apliquen.
+                      </legend>
+                      {NEED_OPTIONS.map((need) => {
+                        const selected = selectedNeeds.includes(need);
+                        return (
+                          <label
+                            key={need}
+                            className={`flex cursor-pointer items-start gap-golden-1 rounded-xl border px-golden-2 py-golden-2 transition-colors ${
+                              selected
+                                ? "border-primary bg-primary/10"
+                                : "border-border bg-surface hover:border-primary/60"
+                            }`}
+                          >
+                            <input
+                              type="checkbox"
+                              checked={selected}
+                              onChange={() => toggleNeed(need)}
+                              className="mt-0.5 h-5 w-5 shrink-0 accent-primary"
+                            />
+                            <span className="text-sm font-medium">{need}</span>
+                          </label>
+                        );
+                      })}
+                    </fieldset>
+                  )}
+
+                  {formStep === 1 && (
+                    <fieldset className="space-y-3">
+                      <legend className="sr-only">
+                        Selecciona cuándo necesitas tenerlo operando
+                      </legend>
+                      {TIMELINE_OPTIONS.map((timeline) => (
+                        <label
+                          key={timeline}
+                          className={`flex cursor-pointer items-center gap-golden-1 rounded-xl border px-golden-2 py-golden-2 transition-colors ${
+                            selectedTimeline === timeline
+                              ? "border-primary bg-primary/10"
+                              : "border-border bg-surface hover:border-primary/60"
+                          }`}
+                        >
+                          <input
+                            type="radio"
+                            name="quote-timeline"
+                            value={timeline}
+                            checked={selectedTimeline === timeline}
+                            onChange={() => {
+                              saveDraft({ ...draft, timeline });
+                              setSubmissionStatus("idle");
+                            }}
+                            className="h-5 w-5 accent-primary"
+                          />
+                          <span className="text-sm font-medium">
+                            {timeline}
+                          </span>
+                        </label>
+                      ))}
+                    </fieldset>
+                  )}
+
+                  {formStep === 2 && (
+                    <fieldset className="space-y-3">
+                      <legend className="sr-only">
+                        Selecciona tu presupuesto mensual
+                      </legend>
+                      {BUDGET_OPTIONS.map((budget) => (
+                        <label
+                          key={budget}
+                          className={`flex cursor-pointer items-center gap-golden-1 rounded-xl border px-golden-2 py-golden-2 transition-colors ${
+                            selectedBudget === budget
+                              ? "border-primary bg-primary/10"
+                              : "border-border bg-surface hover:border-primary/60"
+                          }`}
+                        >
+                          <input
+                            type="radio"
+                            name="quote-monthly-budget"
+                            value={budget}
+                            checked={selectedBudget === budget}
+                            onChange={() => {
+                              saveDraft({ ...draft, monthlyBudget: budget });
+                              setSubmissionStatus("idle");
+                            }}
+                            className="h-5 w-5 accent-primary"
+                          />
+                          <span className="text-sm font-medium">{budget}</span>
+                        </label>
+                      ))}
+                    </fieldset>
+                  )}
+
+                  {formStep === 3 && (
+                    <div className="space-y-4">
                       <p className="text-muted">
                         Usaremos tu información para agendar una revisión y
                         ayudarte a definir el lanzamiento de tu software o app,
@@ -600,107 +693,13 @@ export function ProjectConfigurator({
                     </div>
                   )}
 
-                  {formStep === 1 && (
-                    <fieldset className="space-y-3">
-                      <legend className="mb-4 text-muted">
-                        Selecciona todas las que apliquen.
-                      </legend>
-                      {NEED_OPTIONS.map((need) => {
-                        const selected = selectedNeeds.includes(need);
-                        return (
-                          <label
-                            key={need}
-                            className={`flex cursor-pointer items-start gap-golden-1 rounded-xl border px-golden-2 py-golden-2 transition-colors ${
-                              selected
-                                ? "border-primary bg-primary/10"
-                                : "border-border bg-surface hover:border-primary/60"
-                            }`}
-                          >
-                            <input
-                              type="checkbox"
-                              checked={selected}
-                              onChange={() => toggleNeed(need)}
-                              className="mt-0.5 h-5 w-5 shrink-0 accent-primary"
-                            />
-                            <span className="text-sm font-medium">{need}</span>
-                          </label>
-                        );
-                      })}
-                    </fieldset>
-                  )}
-
-                  {formStep === 2 && (
-                    <fieldset className="space-y-3">
-                      <legend className="sr-only">
-                        Selecciona cuándo necesitas tenerlo operando
-                      </legend>
-                      {TIMELINE_OPTIONS.map((timeline) => (
-                        <label
-                          key={timeline}
-                          className={`flex cursor-pointer items-center gap-golden-1 rounded-xl border px-golden-2 py-golden-2 transition-colors ${
-                            selectedTimeline === timeline
-                              ? "border-primary bg-primary/10"
-                              : "border-border bg-surface hover:border-primary/60"
-                          }`}
-                        >
-                          <input
-                            type="radio"
-                            name="quote-timeline"
-                            value={timeline}
-                            checked={selectedTimeline === timeline}
-                            onChange={() => {
-                              saveDraft({ ...draft, timeline });
-                              setSubmissionStatus("idle");
-                            }}
-                            className="h-5 w-5 accent-primary"
-                          />
-                          <span className="text-sm font-medium">
-                            {timeline}
-                          </span>
-                        </label>
-                      ))}
-                    </fieldset>
-                  )}
-
-                  {formStep === 3 && (
-                    <fieldset className="space-y-3">
-                      <legend className="sr-only">
-                        Selecciona tu presupuesto mensual
-                      </legend>
-                      {BUDGET_OPTIONS.map((budget) => (
-                        <label
-                          key={budget}
-                          className={`flex cursor-pointer items-center gap-golden-1 rounded-xl border px-golden-2 py-golden-2 transition-colors ${
-                            selectedBudget === budget
-                              ? "border-primary bg-primary/10"
-                              : "border-border bg-surface hover:border-primary/60"
-                          }`}
-                        >
-                          <input
-                            type="radio"
-                            name="quote-monthly-budget"
-                            value={budget}
-                            checked={selectedBudget === budget}
-                            onChange={() => {
-                              saveDraft({ ...draft, monthlyBudget: budget });
-                              setSubmissionStatus("idle");
-                            }}
-                            className="h-5 w-5 accent-primary"
-                          />
-                          <span className="text-sm font-medium">{budget}</span>
-                        </label>
-                      ))}
-                    </fieldset>
-                  )}
-
                   {formStep === 4 && (
                     <div className="space-y-5">
                       <p className="leading-relaxed text-muted">
-                        Al pulsar “Enviar” aceptas que tu información sea
-                        enviada a CAtiT.ai, cuyo uso de datos se rige por su
-                        política de privacidad. CAtiT.ai y sus socios usarán la
-                        información conforme a sus respectivas políticas,
-                        incluyendo el autocompletado de formularios de contacto.
+                        Al pulsar “Enviar” recibirás un resumen de alcance y
+                        rango estimado sin compromiso. Aceptas que tu
+                        información sea enviada a CAtiT.ai, cuyo uso de datos se
+                        rige por su política de privacidad.
                       </p>
                       <p className="text-sm text-muted">
                         La solicitud se envía mediante Formspree. El borrador

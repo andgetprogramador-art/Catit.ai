@@ -1,7 +1,6 @@
 "use client";
 
 import {
-  ArrowDown,
   ArrowRight,
   ArrowUpRight,
   Sparkles,
@@ -94,10 +93,10 @@ export default function HomePage() {
           <div className="w-full max-w-3xl">
             <MascotStage className="mx-auto max-w-[560px]" {...mascotProps} />
 
-            <h1 className="mt-1 text-4xl font-bold leading-[1.12] tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl">
-              {siteConfig.hero.title}
-              <span className="gradient-text mt-2 block">
-                {siteConfig.hero.highlight}
+            <h1 className="mt-1 max-w-3xl text-4xl font-bold leading-[1.08] tracking-tight text-white sm:text-6xl">
+              Software a medida, apps y agentes de IA listos para operar.
+              <span className="gradient-text mt-2 block text-2xl sm:text-3xl md:text-4xl">
+                {siteConfig.hero.title}
               </span>
             </h1>
 
@@ -107,7 +106,7 @@ export default function HomePage() {
 
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <a href="#contacto" className="btn-primary" onClick={() => setIsQuoteOpen(true)}>
-                {siteConfig.hero.primaryCta}
+                Empezar cotización
                 <ArrowUpRight size={17} />
               </a>
 
@@ -116,27 +115,45 @@ export default function HomePage() {
                 <ArrowRight size={16} />
               </a>
             </div>
-
-            <div className="mt-12 flex items-center justify-center gap-2 text-[10px] font-medium tracking-[0.16em] text-catit-muted">
-              <span className="h-1.5 w-1.5 rounded-full bg-catit-primary" />
-              IDEAS · INGENIERÍA · TECNOLOGÍA
-            </div>
           </div>
+        </section>
 
-          <a
-            href="#soluciones"
-            aria-label="Desplazarse a soluciones"
-            className="mt-10 grid h-10 w-10 place-items-center rounded-full border border-white/10 text-catit-muted transition hover:border-catit-primary/40 hover:text-catit-primary"
-          >
-            <ArrowDown size={17} />
-          </a>
+        {/* =========================================
+            CREDIBILITY STRIP
+        ========================================= */}
+
+        <section
+          aria-label="Compromisos de entrega"
+          className="section-shell"
+        >
+          <div className="glass-panel grid grid-cols-1 gap-6 rounded-card px-6 py-8 text-center sm:grid-cols-3">
+            {[
+              {
+                metric: "Alcance total",
+                label: "De la idea al despliegue: software, apps y agentes de IA.",
+              },
+              {
+                metric: "Discovery en días",
+                label: "Primeras decisiones de alcance en 1–2 semanas.",
+              },
+              {
+                metric: "Entrega operativa",
+                label: "Soluciones listas para operar, no prototipos.",
+              },
+            ].map((item) => (
+              <div key={item.metric}>
+                <p className="text-sm font-bold text-catit-primary">{item.metric}</p>
+                <p className="mt-2 text-xs leading-relaxed text-catit-muted">{item.label}</p>
+              </div>
+            ))}
+          </div>
         </section>
 
         {/* =========================================
             BENTO GRID / BUSINESS LINES
         ========================================= */}
 
-        <section className="section-shell section-spacing">
+        <section className="section-shell section-spacing py-20 md:py-28">
           <BentoGrid />
         </section>
 
@@ -189,9 +206,20 @@ export default function HomePage() {
 
         <footer className="border-t border-white/[0.07]">
           <div className="section-shell flex flex-col items-center justify-between gap-3 py-7 text-center sm:flex-row sm:text-left">
-            <p className="text-xs text-catit-muted">
-              © {new Date().getFullYear()} CAtiT.ai. Todos los derechos reservados.
-            </p>
+            <div className="flex items-center gap-3">
+              <img
+                src="/logo.png"
+                alt="CAtiT.ai"
+                onError={(event) => {
+                  event.currentTarget.style.display = "none";
+                }}
+                className="h-9 w-9 rounded-lg object-contain p-1"
+                style={{ background: "var(--logo-canvas)" }}
+              />
+              <p className="text-xs text-catit-muted">
+                © {new Date().getFullYear()} CAtiT.ai. Todos los derechos reservados.
+              </p>
+            </div>
 
             <a
               href="#inicio"

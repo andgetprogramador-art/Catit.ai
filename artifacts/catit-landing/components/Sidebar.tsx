@@ -13,6 +13,7 @@ import {
   X,
 } from "lucide-react";
 
+import ThemeToggle from "@/components/ThemeToggle";
 import { siteConfig } from "@/utils/siteConfig";
 
 const navigationIcons = {
@@ -53,7 +54,20 @@ export default function Sidebar() {
   const navigationContent = (
     <>
       <div className="mb-10 flex items-center gap-3">
-        <div className="grid h-11 w-11 place-items-center rounded-2xl border border-catit-primary/30 bg-catit-primary/10 text-catit-primary shadow-glow">
+        <img
+          src="/logo.png"
+          alt="CAtiT.ai"
+          onError={(event) => {
+            event.currentTarget.style.display = "none";
+            event.currentTarget.nextElementSibling?.classList.remove("hidden");
+          }}
+          className="h-11 w-11 rounded-lg object-contain p-1"
+          style={{ background: "var(--logo-canvas)" }}
+        />
+        <div
+          className="hidden h-11 w-11 place-items-center rounded-2xl border border-catit-primary/30 bg-catit-primary/10 text-catit-primary shadow-glow"
+          aria-hidden="true"
+        >
           <Code2 size={23} strokeWidth={2.2} />
         </div>
 
@@ -143,7 +157,20 @@ export default function Sidebar() {
       {/* MOBILE TOPBAR */}
       <header className="glass-panel fixed inset-x-0 top-0 z-50 flex h-[72px] items-center justify-between border-b border-white/10 px-5 md:hidden">
         <a href="#inicio" className="flex items-center gap-2">
-          <div className="grid h-9 w-9 place-items-center rounded-xl bg-catit-primary/10 text-catit-primary">
+          <img
+            src="/logo.png"
+            alt="CAtiT.ai"
+            onError={(event) => {
+              event.currentTarget.style.display = "none";
+              event.currentTarget.nextElementSibling?.classList.remove("hidden");
+            }}
+            className="h-9 w-9 rounded-lg object-contain p-1"
+            style={{ background: "var(--logo-canvas)" }}
+          />
+          <div
+            className="hidden h-9 w-9 place-items-center rounded-xl bg-catit-primary/10 text-catit-primary"
+            aria-hidden="true"
+          >
             <Code2 size={20} />
           </div>
 
@@ -152,20 +179,26 @@ export default function Sidebar() {
           </span>
         </a>
 
-        <button
-          type="button"
-          aria-label={isOpen ? "Cerrar menú" : "Abrir menú"}
-          aria-expanded={isOpen}
-          aria-controls="mobile-navigation"
-          onClick={() => setIsOpen((previous) => !previous)}
-          className="grid h-10 w-10 place-items-center rounded-xl border border-white/10 bg-white/[0.04] text-white transition hover:border-catit-primary/40 hover:text-catit-primary"
-        >
-          {isOpen ? <X size={21} /> : <Menu size={21} />}
-        </button>
+        <div className="flex items-center gap-2">
+          <ThemeToggle />
+          <button
+            type="button"
+            aria-label={isOpen ? "Cerrar menú" : "Abrir menú"}
+            aria-expanded={isOpen}
+            aria-controls="mobile-navigation"
+            onClick={() => setIsOpen((previous) => !previous)}
+            className="grid h-10 w-10 place-items-center rounded-xl border border-white/10 bg-white/[0.04] text-white transition hover:border-catit-primary/40 hover:text-catit-primary"
+          >
+            {isOpen ? <X size={21} /> : <Menu size={21} />}
+          </button>
+        </div>
       </header>
 
       {/* DESKTOP SIDEBAR */}
       <aside className="glass-panel fixed inset-y-0 left-0 z-40 hidden w-[264px] flex-col border-r border-white/10 px-5 py-7 md:flex">
+        <div className="mb-8 flex items-center justify-end">
+          <ThemeToggle />
+        </div>
         {navigationContent}
       </aside>
 
