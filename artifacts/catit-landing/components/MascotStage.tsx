@@ -78,7 +78,7 @@ export default function MascotStage({
         onClick={handleMascotClick}
         aria-label="Interactuar con TARKY"
         aria-expanded={message ? isMessageOpen : undefined}
-        className="relative z-10 grid cursor-pointer place-items-center overflow-hidden rounded-3xl border border-catit-primary/20 bg-white/[0.03] p-4 focus-visible:outline-none"
+        className="relative z-10 grid cursor-pointer place-items-center focus-visible:outline-none"
       >
         {imageFailed ? (
           <span
@@ -95,7 +95,7 @@ export default function MascotStage({
             height={600}
             priority
             onError={() => setImageFailed(true)}
-            className={`mascot-image ${moodClass}`}
+            className={`mascot-image mascot-sticker ${moodClass}`}
           />
         )}
       </button>

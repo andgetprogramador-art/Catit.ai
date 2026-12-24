@@ -171,7 +171,7 @@ export default function BentoGrid() {
             return (
               <article
                 key={item.id}
-                className="relative overflow-hidden rounded-2xl border border-white/10 bg-black/20 p-5"
+                className="relative overflow-hidden rounded-2xl border border-slate-300/80 dark:border-white/10 bg-black/20 p-5"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="grid h-11 w-11 place-items-center rounded-xl bg-white/[0.06] text-catit-muted">

@@ -61,8 +61,7 @@ export default function Sidebar() {
             event.currentTarget.style.display = "none";
             event.currentTarget.nextElementSibling?.classList.remove("hidden");
           }}
-          className="h-11 w-11 rounded-lg object-contain p-1"
-          style={{ background: "var(--logo-canvas)" }}
+          className="logo-sticker h-12 w-12"
         />
         <div
           className="hidden h-11 w-11 place-items-center rounded-2xl border border-catit-primary/30 bg-catit-primary/10 text-catit-primary shadow-glow"
@@ -164,8 +163,7 @@ export default function Sidebar() {
               event.currentTarget.style.display = "none";
               event.currentTarget.nextElementSibling?.classList.remove("hidden");
             }}
-            className="h-9 w-9 rounded-lg object-contain p-1"
-            style={{ background: "var(--logo-canvas)" }}
+            className="logo-sticker h-10 w-10"
           />
           <div
             className="hidden h-9 w-9 place-items-center rounded-xl bg-catit-primary/10 text-catit-primary"
